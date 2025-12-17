@@ -1,0 +1,167 @@
+
+<html>
+    <head>
+
+      <title>Create a new account</title>
+        <link rel="stylesheet" href="./3.css">
+        
+    </head>
+    <body>
+      <header>
+
+      <form class="main-cc" onsubmit="return validate()">
+        
+        <h3>Sign Up</h3>
+        <div class="emraekto">
+          <label for="name">Name</label><br>
+          <input type="text" name="name" placeholder="Enter your name" id="name" >
+          
+        </div>
+
+        <div class="emraekto">
+            <label for="lastname">Last Name</label><br>
+            <input type="text" name="lastname" placeholder="Enter your Last Name" id="lsname" >    
+          </div>
+
+          <div class="emraekto">
+            <label for="username">Username</label><br>
+            <input type="text" name="username" placeholder="Enter your User Name" id="username">
+          </div>
+
+          <div class="emraekto">
+            <label for="email">Email</label><br>
+            <input type="email" name="email" placeholder="Enter your email" id="email">
+            
+          </div>
+
+        <div class="emraekto">
+          <label for="password">Password</label><br>
+          <input type="password" name="password" placeholder="********" id="pass">
+          
+        </div>
+
+            <div class="emailekto">
+        <input type="checkbox" name="checkbox" value="check" id="agree" /> I have read and agree to the Terms and Conditions and Privacy Policy
+                </div>
+        <div class="emraekto">
+          <input type="submit" name="login-btn" value="Create Account"  >
+        </div>
+
+        </form>
+        <script type="text/javascript" src="signup.js"> </script>
+
+
+      </header>
+        <script>
+var emri = document.querySelector('#name');
+emri.addEventListener('keyup', function(){   
+    if ( emri.value.length < 2){
+        emri.style.border = '1px solid red';
+        
+        return false;
+    } else {
+        emri.style.border = '1px solid green';
+       
+
+    }
+})
+
+var mbiemri = document.querySelector('#lsname');
+mbiemri.addEventListener('keyup', function(){   
+    if ( mbiemri.value.length < 5){
+        mbiemri.style.border = '1px solid red';
+        
+        return false;
+    } else {
+        mbiemri.style.border = '1px solid black';
+       
+
+    }
+})
+
+var username = document.querySelector('#username');
+username.addEventListener('keyup', function(){   
+    if ( username.value.length < 5){
+        username.style.border = '1px solid red';
+        
+        return false;
+    } else {
+        username.style.border = '1px solid black';
+       
+
+    }
+})
+var email = document.querySelector('#email');
+email.addEventListener('keyup', function(){   
+    if ( email.value.length < 25){
+        email.style.border = '1px solid red';
+        
+        return false;
+    } else {
+        email.style.border = '1px solid black';
+       
+
+    }
+})
+
+var password = document.querySelector('#pass');
+password.addEventListener('keyup', function(){   
+    if ( password.value.length < 10){
+        password.style.border = '1px solid red';
+        
+        return false;
+    } else {
+        password.style.border = '1px solid black';
+       
+
+    }
+})
+
+var agree = document.querySelector('#agree');
+agree.addEventListener('keyup', function(){   
+    if ( !agree.form.checkbox.checked){
+        return false;
+    } else {
+        return true;
+       
+
+    }
+})
+
+function validate(){
+    if(emri.value.length < 3 ){
+        alert('Please complete all the informations below!');
+        return false;
+
+    }else if( mbiemri.value.length < 3){
+        alert('Please complete all the informations below!');
+        return false;
+
+    }else if( username.value.length < 3){
+            alert('Please complete all the informations below!');
+            return false;
+
+    } else if( email.value.length < 10){
+            alert('Please complete all the informations below!');
+            return false;
+
+    }else if( pass.value.length < 8){
+        alert('Please complete all the informations below!');
+        return false;
+
+    }else if(!agree.form.checkbox.checked){
+            alert('You should agree to the Terms and Conditions and Privacy Policy');
+            return false;
+    
+}else {
+    alert('Account created successfully!');
+    
+}
+}
+
+
+
+        </script>
+    </body>
+        
+        </html>

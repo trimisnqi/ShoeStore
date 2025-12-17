@@ -1,0 +1,82 @@
+<html>
+    <head>
+
+      <title>Login Form</title>
+        <link rel="stylesheet" href="./3.css">
+        
+    </head>
+    <body>
+       
+        <header>
+      <form class="main-cc" onsubmit="return validate()">
+        
+          <h3>Login</h3>
+          <div class="emailekto">
+            <label for="username">Username</label><br>
+            <input type="text" name="username" placeholder="Username" id="user">
+            
+          </div>
+
+          <div class="emailekto">
+            <label for="password">Password</label><br>
+            <input type="password" name="password" placeholder="Password" id="pass">
+            
+          </div>
+
+          <div class="emailekto">
+            <input type="submit" name="login-btn" value="Login" class="logini">
+          </div>
+
+          <a href="./3.html" class="link">Create a new account!</a>
+
+      </form>
+      <script type="text/javascript" src="login.js"> </script>
+    </header>
+    </body>
+
+
+
+    <script>
+        
+
+var user = document.querySelector('#user');
+user.addEventListener('keyup', function(){   
+    if ( user.value.length < 3){
+        user.style.border = '1px solid red';
+        
+        return false;
+    } else {
+        user.style.border = '1px solid black';
+       
+
+    }
+})
+
+var pass = document.querySelector('#pass');
+pass.addEventListener('keyup', function(){
+    if ( pass.value.length < 8){
+        pass.style.border = '1px solid red';
+        return false;
+    } else {
+        pass.style.border = '1px solid black';
+        
+
+    }
+})
+
+function validate(){
+    if(user.value == 0 || user.value.length <5 ){
+        alert('Please complete all the informations below!');
+        return false;
+    }else if(pass.value == 0 || pass.value.length < 20){
+        alert('Please complete all the informations below!');
+        return false;
+}else {
+    alert('Succesfully logged in');
+}
+}
+
+
+
+    </script>
+</html>
